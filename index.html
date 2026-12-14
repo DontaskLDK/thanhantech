@@ -203,6 +203,30 @@
   h2 .red{color:var(--red)} h2 .cyan{color:var(--cyan)}
   .sec-head p{color:var(--muted); margin:14px 0 0; font-size:16px}
 
+  /* thẻ xổ */
+  .fold{scroll-margin-top:96px}
+  .fold + .fold{margin-top:14px}
+  .fold-title{margin:0}
+  .fold-btn{display:flex; align-items:center; gap:18px; width:100%; text-align:left; cursor:pointer;
+    font:inherit; color:var(--ink); padding:24px 26px; min-height:64px;
+    transition:border-color .15s ease, box-shadow .15s ease}
+  .fold-btn:hover{border-color:rgba(3,110,148,.48)}
+  .fold-text{min-width:0}
+  .fold-label{display:block; text-wrap:balance}
+  .fold-label .red{color:var(--red)} .fold-label .cyan{color:var(--cyan)}
+  .fold-sub{display:block; margin-top:7px; max-width:48em; font-size:15px; font-weight:500;
+    letter-spacing:0; line-height:1.6; color:var(--muted)}
+  .fold-chev{flex:none; margin-left:auto; width:44px; height:44px; border-radius:50%;
+    display:grid; place-items:center; color:var(--cyan); background:var(--cyan-soft);
+    border:1px solid rgba(3,110,148,.24); transition:transform .3s ease, background .15s ease}
+  .fold-btn:hover .fold-chev{background:rgba(14,165,200,.24)}
+  .fold.open .fold-chev{transform:rotate(180deg)}
+  .fold-body{display:grid; grid-template-rows:0fr; opacity:0;
+    transition:grid-template-rows .38s ease, opacity .28s ease}
+  .fold.open .fold-body{grid-template-rows:1fr; opacity:1}
+  .fold-inner{overflow:hidden; min-height:0; padding-top:0; transition:padding-top .38s ease}
+  .fold.open .fold-inner{padding-top:18px}
+
   /* máy đang bị gì */
   .symptoms{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:18px; align-items:stretch}
   .sym-list{display:flex; flex-direction:column; gap:9px; min-width:0}
@@ -310,6 +334,21 @@
   .series .desc{color:var(--faint); font-size:13.5px; margin-left:auto; text-align:right}
   .series .go{color:var(--faint); flex:none; transition:color .15s, transform .15s}
 
+  .posts{padding:10px 26px}
+  .posts ul{margin:0; padding:0; list-style:none}
+  .posts li{border-bottom:1px solid var(--line-soft)}
+  .posts li:last-child{border-bottom:none}
+  .posts a{display:flex; align-items:center; gap:16px; padding:17px 2px; min-height:64px; text-decoration:none}
+  .posts .tag{flex:none; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:.05em;
+    color:var(--cyan); background:var(--cyan-soft); border:1px solid rgba(3,110,148,.22);
+    padding:5px 10px; border-radius:999px; min-width:86px; text-align:center}
+  .posts .post-text{min-width:0}
+  .posts b{display:block; font-size:16.5px; font-weight:800; line-height:1.4; transition:color .15s}
+  .posts small{display:block; margin-top:2px; color:var(--muted); font-size:14px; line-height:1.55}
+  .posts a:hover b{color:var(--cyan)}
+  .posts .go{margin-left:auto; color:var(--faint); flex:none; transition:color .15s, transform .15s}
+  .posts a:hover .go{color:var(--cyan); transform:translate(2px,-2px)}
+
   .channels{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); grid-auto-rows:1fr; gap:14px; margin-top:18px; align-items:stretch}
   .chan{display:flex; align-items:center; gap:14px; padding:18px 20px; text-decoration:none; border-radius:19px; height:100%; min-width:0;
     transition:background .15s, transform .15s}
@@ -371,6 +410,12 @@
     .services, .channels{grid-template-columns:minmax(0,1fr)}
     .brand small{font-size:10.5px}
     .answer{padding:26px 22px}
+    .fold-btn{padding:20px; gap:12px}
+    .fold-chev{width:40px; height:40px}
+    .fold-sub{font-size:14px}
+    .posts{padding:6px 20px}
+    .posts a{gap:12px; padding:15px 0}
+    .posts .tag{min-width:0}
     .svc, .panel{padding:26px 22px}
     .stage{padding:40px 2px 66px}
     .cat{width:94px; right:0; bottom:0}
@@ -407,6 +452,7 @@
     .nav .btn svg{display:none}
   }
 </style>
+<noscript><style>.fold-body{grid-template-rows:1fr!important;opacity:1!important}.fold-inner{padding-top:18px!important}.fold-chev{display:none}</style></noscript>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
@@ -582,10 +628,15 @@
 
   <!-- MÁY ĐANG BỊ GÌ -->
   <section class="wrap" id="benh">
-    <div class="sec-head">
-      <h2>Máy của bạn đang <span class="cyan">bị gì?</span></h2>
-      <p>Chọn đúng triệu chứng, mình chỉ trước cách kiểm tra an toàn tại nhà. Chưa hết lỗi thì nhắn mình, đừng vội tháo máy hay cài lại Windows.</p>
-    </div>
+    <div class="fold open" data-fold>
+      <h2 class="fold-title"><button type="button" class="fold-btn glass" aria-expanded="true" aria-controls="fold-benh">
+        <span class="fold-text">
+          <span class="fold-label">Máy của bạn đang <span class="cyan">bị gì?</span></span>
+          <span class="fold-sub">Chọn đúng triệu chứng, mình chỉ trước cách kiểm tra an toàn tại nhà. Chưa hết lỗi thì nhắn mình, đừng vội tháo máy hay cài lại Windows.</span>
+        </span>
+        <span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+      </button></h2>
+      <div class="fold-body" id="fold-benh"><div class="fold-inner">
     <div class="symptoms">
       <div class="sym-list" id="symList" role="group" aria-label="Chọn triệu chứng của máy"></div>
       <article class="answer glass" id="symAnswer" aria-live="polite">
@@ -599,6 +650,8 @@
         <div class="spacer"></div>
         <a class="btn btn-cyan" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">Chưa hết lỗi — nhắn mình</a>
       </article>
+    </div>
+      </div></div>
     </div>
   </section>
 
@@ -696,7 +749,37 @@
   </section>
 
   <!-- BẢO HÀNH + KÊNH -->
-  <section class="wrap" id="kenh">
+  <section class="wrap">
+    <div class="fold" data-fold id="bai-noi-bat">
+      <h2 class="fold-title"><button type="button" class="fold-btn glass" aria-expanded="false" aria-controls="fold-bai">
+        <span class="fold-text">
+          <span class="fold-label">Bài đăng <span class="cyan">nổi bật</span></span>
+          <span class="fold-sub">Các bài và video gom lại một chỗ, đặt tên dễ nhớ — bấm vào bài là sang Facebook Thanh An Technology xem.</span>
+        </span>
+        <span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+      </button></h2>
+      <div class="fold-body" id="fold-bai"><div class="fold-inner">
+      <div class="posts glass">
+        <ul>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem bài RAM 8/16/32GB trên Facebook Thanh An Technology"><span class="tag">RAM</span><span class="post-text"><b>RAM 8/16/32GB</b><small>Bao nhiêu RAM là vừa nhu cầu của bạn, để không mua thiếu cũng không thừa tiền.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem bài DDR4 vs DDR5 trên Facebook Thanh An Technology"><span class="tag">SO SÁNH</span><span class="post-text"><b>DDR4 vs DDR5</b><small>Hai đời RAM đặt cạnh nhau: khác nhau chỗ nào và lúc này nên chọn đời nào.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem bài CPU xanh đỏ trên Facebook Thanh An Technology"><span class="tag">SO SÁNH</span><span class="post-text"><b>CPU xanh đỏ</b><small>Phe xanh hay phe đỏ hợp với nhu cầu và túi tiền của bạn hơn.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem bài MBR vs GPT trên Facebook Thanh An Technology"><span class="tag">Ổ CỨNG</span><span class="post-text"><b>MBR vs GPT</b><small>Hai chuẩn phân vùng ổ cứng hay gây rối khi cài Windows, giải thích cho dễ chọn.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem bài Tin tuần trên Facebook Thanh An Technology"><span class="tag">TIN TỨC</span><span class="post-text"><b>Tin tuần</b><small>Tin công nghệ đáng chú ý trong tuần, chọn lọc những cái thật sự liên quan tới người dùng máy.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+      </div>
+      </div></div>
+    </div>
+
+    <div class="fold" data-fold>
+      <h2 class="fold-title"><button type="button" class="fold-btn glass" aria-expanded="false" aria-controls="fold-bao-hanh">
+        <span class="fold-text">
+          <span class="fold-label">Bảo hành &amp; <span class="cyan">seri video</span></span>
+          <span class="fold-sub">Mua máy cũ, điều khoản bảo hành nói trước — cùng bốn seri video mỗi ngày, ai cũng làm theo được.</span>
+        </span>
+        <span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+      </button></h2>
+      <div class="fold-body" id="fold-bao-hanh"><div class="fold-inner">
     <div class="duo">
       <article class="panel glass">
         <h3>Mua máy cũ, bảo hành nói trước</h3>
@@ -719,8 +802,19 @@
         </ul>
       </article>
     </div>
+      </div></div>
+    </div>
 
-    <div class="channels">
+    <div class="fold" data-fold id="kenh">
+      <h2 class="fold-title"><button type="button" class="fold-btn glass" aria-expanded="false" aria-controls="fold-kenh">
+        <span class="fold-text">
+          <span class="fold-label">Kênh <span class="red">mạng xã hội</span></span>
+          <span class="fold-sub">Telegram, Facebook, YouTube, TikTok, Instagram và Threads — bấm vào kênh là mở đúng trang của mình.</span>
+        </span>
+        <span class="fold-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+      </button></h2>
+      <div class="fold-body" id="fold-kenh"><div class="fold-inner">
+    <div class="channels" style="margin-top:0">
       <a class="chan glass" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">
         <span class="badge" style="background:linear-gradient(145deg,#3fc6f5,#1287c9)"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.2 5.5c.4-.4-.1-.6-.6-.2L6.2 12.5 1.3 11c-1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.4 1.7.2 1.1 2.3Z"/></svg></span>
         <span><b>Telegram</b><small>@THANHANTECHNOLOGY</small></span>
@@ -751,6 +845,8 @@
         <span><b>Threads</b><small>@thanhantechdn</small></span>
         <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
+    </div>
+      </div></div>
     </div>
   </section>
 
@@ -893,6 +989,36 @@
     buttons.push(b);
   });
   show(0);
+
+  /* thẻ xổ: đóng/mở mượt, mục đóng không nhận phím Tab */
+  var folds = Array.prototype.slice.call(document.querySelectorAll("[data-fold]"));
+  function setFold(fold, open) {
+    fold.classList.toggle("open", open);
+    fold.querySelector(".fold-btn").setAttribute("aria-expanded", open ? "true" : "false");
+    var body = fold.querySelector(".fold-body");
+    if ("inert" in body) body.inert = !open;
+    body.setAttribute("aria-hidden", open ? "false" : "true");
+  }
+  folds.forEach(function (fold) {
+    setFold(fold, fold.classList.contains("open"));
+    fold.querySelector(".fold-btn").addEventListener("click", function () {
+      setFold(fold, !fold.classList.contains("open"));
+    });
+  });
+  /* bấm mục lục tới mục đang đóng thì tự mở ra trước khi cuộn tới */
+  function openForHash(hash) {
+    if (!hash || hash.length < 2) return;
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    var fold = target.hasAttribute("data-fold") ? target : target.closest("[data-fold]");
+    if (fold) setFold(fold, true);
+    var inside = target.querySelector ? target.querySelector("[data-fold]") : null;
+    if (inside && target.id === "benh") setFold(inside, true);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener("click", function () { openForHash(a.getAttribute("href")); });
+  });
+  openForHash(window.location.hash);
 </script>
 </body>
 </html>
