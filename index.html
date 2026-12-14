@@ -336,6 +336,18 @@
   .posts a:hover b{color:var(--cyan)}
   .posts .go{margin-left:auto; color:var(--faint); flex:none; transition:color .15s, transform .15s}
   .posts a:hover .go{color:var(--cyan); transform:translate(2px,-2px)}
+  .posts li.pinned{border-bottom:none}
+  .posts li.pinned a{margin:8px 0; padding:16px; border-radius:17px;
+    background:linear-gradient(140deg, rgba(216,31,44,.10), rgba(255,255,255,.82) 64%);
+    border:1px solid rgba(216,31,44,.26);
+    box-shadow:0 10px 26px rgba(216,31,44,.10)}
+  .posts li.pinned a:hover b{color:var(--red-deep)}
+  .posts li.pinned a:hover .go{color:var(--red)}
+  .posts .tag-pin{display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    min-width:108px; color:#fff; border-color:transparent;
+    background:linear-gradient(145deg,#e02633, var(--red-deep));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.38), 0 7px 18px rgba(216,31,44,.26)}
+  .posts .tag-pin svg{flex:none}
 
   .channels{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); grid-auto-rows:1fr; gap:14px; margin-top:18px; align-items:stretch}
   .chan{display:flex; align-items:center; gap:14px; padding:18px 20px; text-decoration:none; border-radius:19px; height:100%; min-width:0;
@@ -404,6 +416,8 @@
     .posts{padding:6px 20px}
     .posts a{gap:12px; padding:15px 0}
     .posts .tag{min-width:0}
+    .posts li.pinned a{padding:14px 12px}
+    .posts .tag-pin{min-width:0; padding:5px 9px}
     .svc, .panel{padding:26px 22px}
     .stage{padding:40px 2px 66px}
     .cat{width:94px; right:0; bottom:0}
@@ -796,11 +810,12 @@
       </button></h2>
       <div class="fold-body" id="fold-bai"><div class="fold-inner">
       <div class="posts glass">
-        <ul>
-          <li><a href="https://www.facebook.com/reel/1704573847973816" target="_blank" rel="noopener" aria-label="Xem bài RAM 8/16/32GB trên Facebook Thanh An Technology"><span class="tag">RAM</span><span class="post-text"><b>RAM 8/16/32GB</b><small>Bao nhiêu RAM là vừa nhu cầu của bạn, để không mua thiếu cũng không mua thừa.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-          <li><a href="https://www.facebook.com/reel/1146128804712701" target="_blank" rel="noopener" aria-label="Xem bài DDR4 vs DDR5 trên Facebook Thanh An Technology"><span class="tag">SO SÁNH</span><span class="post-text"><b>DDR4 vs DDR5</b><small>Hai đời RAM đặt cạnh nhau: khác nhau chỗ nào và lúc này nên chọn đời nào.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-          <li><a href="https://www.facebook.com/reel/3090372847973678" target="_blank" rel="noopener" aria-label="Xem bài CPU xanh đỏ trên Facebook Thanh An Technology"><span class="tag">SO SÁNH</span><span class="post-text"><b>CPU xanh đỏ</b><small>Phe xanh hay phe đỏ hợp với nhu cầu của bạn hơn.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+                <ul>
+          <li class="pinned"><a href="https://www.facebook.com/reel/1146128804712701" target="_blank" rel="noopener" aria-label="Xem bài ghim DDR4 vs DDR5 trên Facebook Thanh An Technology"><span class="tag tag-pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 7 3 3H7l3-3-1-7Z"/><path d="M12 14v7"/></svg>GHIM · HOT</span><span class="post-text"><b>DDR4 vs DDR5</b><small>Hai đời RAM đặt cạnh nhau: khác nhau chỗ nào và lúc này nên chọn đời nào.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li class="pinned"><a href="https://www.facebook.com/reel/1704573847973816" target="_blank" rel="noopener" aria-label="Xem bài ghim RAM 8/16/32GB trên Facebook Thanh An Technology"><span class="tag tag-pin"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 7 3 3H7l3-3-1-7Z"/><path d="M12 14v7"/></svg>GHIM · HOT</span><span class="post-text"><b>RAM 8/16/32GB</b><small>Bao nhiêu RAM là vừa nhu cầu của bạn, để không mua thiếu cũng không mua thừa.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.facebook.com/reel/3090372847973678" target="_blank" rel="noopener" aria-label="Xem bài CPU xanh đỏ i5-14400F vs Ryzen 5 7500F trên Facebook Thanh An Technology"><span class="tag">SO SÁNH</span><span class="post-text"><b>CPU xanh đỏ: i5-14400F vs Ryzen 5 7500F</b><small>Phe xanh hay phe đỏ hợp với nhu cầu của bạn hơn.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <li><a href="https://www.facebook.com/reel/1804186764209373" target="_blank" rel="noopener" aria-label="Xem bài MBR vs GPT trên Facebook Thanh An Technology"><span class="tag">Ổ CỨNG</span><span class="post-text"><b>MBR vs GPT</b><small>Hai chuẩn phân vùng ổ cứng hay gây rối khi cài Windows, giải thích cho dễ chọn.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://www.facebook.com/reel/2333571894246698" target="_blank" rel="noopener" aria-label="Xem bài CPU xanh đỏ i5-12400F vs Ryzen 5 5600 trên Facebook Thanh An Technology"><span class="tag">MỚI</span><span class="post-text"><b>CPU xanh đỏ: i5-12400F vs Ryzen 5 5600</b><small>Bài CPU xanh đỏ mới nhất, hai lựa chọn đặt cạnh nhau cho dễ so.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
           <li><a href="https://www.facebook.com/reel/1483205576631779" target="_blank" rel="noopener" aria-label="Xem bài Tin tuần trên Facebook Thanh An Technology"><span class="tag">TIN TỨC</span><span class="post-text"><b>Tin tuần</b><small>Tin công nghệ đáng chú ý trong tuần, chọn lọc những cái thật sự liên quan tới người dùng máy.</small></span><svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
         </ul>
       </div>
