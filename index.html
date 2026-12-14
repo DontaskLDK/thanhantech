@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>ThanhAnTech — IT Supports tại Đà Nẵng</title>
+<meta name="description" content="ThanhAnTech — IT Supports tại Đà Nẵng: sửa chữa, mua bán laptop & PC, cài Windows và phần mềm online, thu mua laptop cũ. Giúp đỡ trước, khách hàng sau." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eef6ff; --bg2:#e2effc;
+    --ink:#13233f; --muted:#435772; --faint:#5a6e89;
+    --red:#d81f2c; --red-deep:#b3121f;
+    --cyan:#036e94; --cyan-soft:rgba(14,165,200,.14);
+    --glass:rgba(255,255,255,.62);
+    --glass-strong:rgba(255,255,255,.84);
+    --line:rgba(27,64,105,.16);
+    --line-soft:rgba(27,64,105,.11);
+    --radius:22px;
+    --font:"Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+  }
+  *{box-sizing:border-box}
+  img, svg{max-width:100%}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important; transition:none!important} }
+  body{
+    margin:0; font-family:var(--font); color:var(--ink); background:var(--bg);
+    line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  /* vệt màu mềm sau lớp kính, như giao diện tool AIO */
+  .aurora{position:fixed; inset:0; z-index:-2; background:
+    radial-gradient(58rem 34rem at 88% -8%, rgba(255,138,148,.34), transparent 62%),
+    radial-gradient(52rem 36rem at -12% 22%, rgba(94,213,242,.36), transparent 62%),
+    radial-gradient(44rem 30rem at 78% 72%, rgba(125,178,255,.30), transparent 64%),
+    radial-gradient(36rem 24rem at 8% 96%, rgba(255,170,178,.26), transparent 62%),
+    linear-gradient(180deg, #f8fcff 0%, var(--bg) 42%, #e6f1fd 100%);}
+  .gridlines{position:fixed; inset:0; z-index:-1; opacity:.55;
+    background-image:linear-gradient(rgba(35,85,135,.065) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(35,85,135,.065) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70rem 44rem at 50% 0%, #000 30%, transparent 78%);
+            mask-image:radial-gradient(70rem 44rem at 50% 0%, #000 30%, transparent 78%);}
+  .wrap{width:min(1160px, 100% - 40px); margin-inline:auto}
+  a{color:inherit}
+  :focus-visible{outline:3px solid rgba(3,110,148,.55); outline-offset:3px}
+  ::selection{background:rgba(56,189,248,.32)}
+
+  .glass{
+    background:linear-gradient(150deg, rgba(255,255,255,.90), rgba(255,255,255,.60) 55%, rgba(224,240,255,.70));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+            backdrop-filter:blur(18px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 20px 48px rgba(31,78,125,.14);
+  }
+
+  /* ---------- logo chip TA ---------- */
+  .chip-logo{position:relative; flex:none; width:44px; height:44px; display:grid; place-items:center}
+  .chip-logo .core{
+    width:34px; height:34px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(145deg,#e02633, var(--red-deep) 72%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 6px 18px rgba(216,31,44,.32);
+    font-weight:900; font-size:14px; letter-spacing:.02em; color:#fff;
+  }
+  .chip-logo i{position:absolute; background:rgba(224,60,74,.75); border-radius:2px}
+  .chip-logo i:nth-child(1){top:0;left:11px;width:3px;height:7px}
+  .chip-logo i:nth-child(2){top:0;left:20.5px;width:3px;height:7px}
+  .chip-logo i:nth-child(3){top:0;right:11px;width:3px;height:7px}
+  .chip-logo i:nth-child(4){bottom:0;left:11px;width:3px;height:7px}
+  .chip-logo i:nth-child(5){bottom:0;left:20.5px;width:3px;height:7px}
+  .chip-logo i:nth-child(6){bottom:0;right:11px;width:3px;height:7px}
+  .chip-logo i:nth-child(7){left:0;top:11px;width:7px;height:3px}
+  .chip-logo i:nth-child(8){left:0;top:20.5px;width:7px;height:3px}
+  .chip-logo i:nth-child(9){left:0;bottom:11px;width:7px;height:3px}
+  .chip-logo i:nth-child(10){right:0;top:11px;width:7px;height:3px}
+  .chip-logo i:nth-child(11){right:0;top:20.5px;width:7px;height:3px}
+  .chip-logo i:nth-child(12){right:0;bottom:11px;width:7px;height:3px}
+
+  /* ---------- nav ---------- */
+  header{position:sticky; top:12px; z-index:50; margin-top:12px}
+  .nav{display:flex; align-items:center; gap:14px; padding:10px 12px 10px 16px; border-radius:999px}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; min-height:44px}
+  .brand b{font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.15; display:block}
+  .brand b em{font-style:normal; color:var(--red)}
+  .brand small{display:block; font-size:11.5px; color:var(--cyan); font-weight:700; letter-spacing:.01em; line-height:1.35; white-space:nowrap}
+  .nav nav{display:flex; gap:4px; margin-left:auto}
+  .nav nav a{text-decoration:none; color:var(--muted); font-weight:600; font-size:14px;
+    padding:10px 14px; border-radius:999px; display:inline-flex; align-items:center; min-height:44px}
+  .nav nav a:hover{color:var(--ink); background:rgba(14,116,160,.10)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none;
+    font-weight:700; font-size:15px; border-radius:999px; padding:12px 22px; min-height:48px;
+    border:1px solid transparent; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:linear-gradient(145deg,#e02633, var(--red-deep)); color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 10px 26px rgba(216,31,44,.30)}
+  .btn-red:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 12px 32px rgba(216,31,44,.42)}
+  .btn-glass{background:var(--glass-strong); border-color:var(--line); color:var(--ink);
+    -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 8px 22px rgba(31,78,125,.10)}
+  .btn-glass:hover{background:#ffffff}
+  .btn-cyan{background:linear-gradient(145deg,#087aa5,#045a7e); color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 10px 26px rgba(8,145,178,.32)}
+  .nav .btn{padding:10px 18px; min-height:44px; font-size:14px; margin-left:6px}
+  .btn svg{flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:48px; align-items:center;
+    padding:72px 0 64px}
+  .place{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--muted);
+    padding:7px 14px 7px 10px; border-radius:999px; border:1px solid var(--line-soft); background:var(--glass)}
+  .place .dot{width:8px; height:8px; border-radius:50%; background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(56,189,248,.25), 0 0 10px rgba(8,145,178,.55)}
+  h1{font-size:clamp(38px, 5.4vw, 62px); line-height:1.12; letter-spacing:-.022em; font-weight:900;
+    margin:22px 0 0; text-wrap:balance}
+  h1 .red{color:var(--red)}
+  h1 .cyan{color:var(--cyan)}
+  .lede{font-size:17.5px; color:var(--muted); margin:20px 0 0; max-width:33em}
+  .lede strong{color:var(--ink); font-weight:700}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .promises{display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:30px; padding:0; list-style:none}
+  .promises li{display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; color:var(--muted)}
+  .promises svg{color:var(--cyan); flex:none}
+
+  /* khung máy kính + HUD + mèo */
+  .stage{position:relative; padding:42px 6px 76px}
+  .hud{position:absolute; inset:-6% -2% auto auto; width:340px; height:340px; opacity:.8; pointer-events:none;
+    animation:spin 90s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .laptop{position:relative; z-index:2}
+  .screen{border-radius:20px; padding:14px; position:relative; overflow:hidden}
+  .screen::after{content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(115deg, rgba(255,255,255,.45) 0%, transparent 34%)}
+  .screen-inner{background:linear-gradient(165deg,#ffffff,#eef7ff 60%,#e3effc); border:1px solid var(--line-soft);
+    border-radius:13px; padding:18px 18px 16px; position:relative; overflow:hidden}
+  .screen-inner::before{content:""; position:absolute; width:300px; height:200px; right:-90px; top:-90px;
+    background:radial-gradient(closest-side, rgba(255,138,148,.42), transparent); filter:blur(6px)}
+  .screen-inner::after{content:""; position:absolute; width:280px; height:190px; left:-90px; bottom:-90px;
+    background:radial-gradient(closest-side, rgba(94,213,242,.44), transparent); filter:blur(6px)}
+  .win-bar{display:flex; align-items:center; gap:8px; position:relative; z-index:1}
+  .win-bar i{width:10px; height:10px; border-radius:50%}
+  .win-bar i:nth-child(1){background:#ff5a63}.win-bar i:nth-child(2){background:#ffc24d}.win-bar i:nth-child(3){background:#3ddc97}
+  .win-bar span{margin-left:8px; font-family:var(--mono); font-size:11.5px; color:var(--faint); letter-spacing:.03em}
+  .tool-head{display:flex; align-items:center; gap:13px; margin:18px 0 16px; position:relative; z-index:1}
+  .tool-head b{font-size:16.5px; font-weight:800; display:block; line-height:1.3}
+  .tool-head small{color:var(--faint); font-size:12px; font-weight:500}
+  .tiles{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-auto-rows:1fr; gap:9px; position:relative; z-index:1}
+  .tile{display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:13px;
+    background:rgba(255,255,255,.82); border:1px solid var(--line-soft); box-shadow:0 4px 14px rgba(31,78,125,.07);
+    font-size:12.5px; font-weight:600; line-height:1.35}
+  .tile .ic{width:30px; height:30px; flex:none; border-radius:50%; display:grid; place-items:center; color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .ic-c{background:linear-gradient(180deg,#2ecfe8 50%,#2563eb 50%)}
+  .ic-r{background:linear-gradient(180deg,#ff5a63 50%,#b3121f 50%)}
+  .ic-g{background:linear-gradient(180deg,#3ddc97 50%,#0e8a5f 50%)}
+  .ic-y{background:linear-gradient(180deg,#ffc24d 50%,#e07b12 50%)}
+  .ic-p{background:linear-gradient(180deg,#a78bfa 50%,#6d3fd4 50%)}
+  .ic-b{background:linear-gradient(180deg,#5ea8ff 50%,#1d4ed8 50%)}
+  .progress{margin-top:14px; position:relative; z-index:1}
+  .progress .track{height:7px; border-radius:99px; background:rgba(27,64,105,.13); overflow:hidden}
+  .progress .fill{height:100%; width:78%; border-radius:99px;
+    background:linear-gradient(90deg, #06a5c8, #38bdf8 58%, var(--red));
+    box-shadow:0 2px 10px rgba(8,145,178,.40)}
+  .progress p{margin:8px 0 0; font-family:var(--mono); font-size:11px; color:var(--faint); display:flex; justify-content:space-between}
+  .base{height:14px; margin:0 -14px; border-radius:4px 4px 18px 18px; position:relative;
+    background:linear-gradient(180deg, #e8f1fa, #c3d5e8 45%, #9db6cf);
+    border:1px solid var(--line-soft); border-top:none}
+  .base::before{content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:130px; height:6px; border-radius:0 0 10px 10px; background:rgba(71,95,122,.38)}
+  .cat{position:absolute; z-index:3; right:0; bottom:0; width:104px; pointer-events:none;
+    filter:drop-shadow(0 14px 20px rgba(31,78,125,.26))}
+  .float-tag{position:absolute; z-index:3; left:0; top:0; display:flex; align-items:center; gap:9px;
+    padding:9px 15px 9px 11px; border-radius:999px; font-size:12.5px; font-weight:700}
+  .float-tag .pulse{width:9px; height:9px; border-radius:50%; background:#0e9f6e; box-shadow:0 0 0 4px rgba(16,185,129,.20)}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  .sec-head{max-width:640px; margin-bottom:34px}
+  h2{font-size:clamp(27px, 3.6vw, 38px); font-weight:850; letter-spacing:-.02em; line-height:1.2; margin:0; text-wrap:balance}
+  h2 .red{color:var(--red)} h2 .cyan{color:var(--cyan)}
+  .sec-head p{color:var(--muted); margin:14px 0 0; font-size:16px}
+
+  /* máy đang bị gì */
+  .symptoms{display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); gap:18px; align-items:stretch}
+  .sym-list{display:flex; flex-direction:column; gap:9px; min-width:0}
+  .sym{display:flex; align-items:center; gap:13px; text-align:left; width:100%; cursor:pointer;
+    font-family:var(--font); color:var(--muted); font-size:15.5px; font-weight:600;
+    padding:15px 18px; min-height:58px; flex:1; border-radius:17px; border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.58); transition:background .15s, color .15s, border-color .15s}
+  .sym:hover{background:rgba(255,255,255,.92); color:var(--ink)}
+  .sym .n{font-family:var(--mono); font-size:11.5px; color:var(--faint); flex:none}
+  .sym .arrow{margin-left:auto; color:var(--faint); flex:none; transition:transform .15s, color .15s}
+  .sym[aria-pressed="true"]{color:var(--ink); border-color:rgba(3,110,148,.48);
+    background:linear-gradient(140deg, rgba(125,211,252,.38), rgba(255,255,255,.88) 62%);
+    box-shadow:0 8px 22px rgba(8,145,178,.14)}
+  .sym[aria-pressed="true"] .arrow{color:var(--cyan); transform:translateX(3px)}
+  .sym[aria-pressed="true"] .n{color:var(--cyan)}
+  .answer{padding:30px 32px; display:flex; flex-direction:column; position:relative; overflow:hidden}
+  .answer::before{content:""; position:absolute; width:280px; height:200px; right:-100px; top:-100px;
+    background:radial-gradient(closest-side, rgba(94,213,242,.40), transparent); pointer-events:none}
+  .answer .tag{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; color:var(--cyan); font-weight:700}
+  .answer h3{font-size:22px; font-weight:800; letter-spacing:-.01em; margin:10px 0 0; line-height:1.35}
+  .answer p{color:var(--muted); margin:13px 0 0; font-size:15.5px}
+  .answer .warn{display:flex; gap:10px; margin-top:18px; padding:13px 16px; border-radius:14px;
+    background:rgba(216,31,44,.07); border:1px solid rgba(216,31,44,.24); font-size:14px; color:#7c1d2b}
+  .answer .warn svg{flex:none; margin-top:2px; color:var(--red)}
+  .answer .spacer{flex:1}
+  .answer .btn{align-self:flex-start; margin-top:24px}
+
+  /* dịch vụ */
+  .services{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:stretch}
+  .svc{padding:30px 30px 28px; position:relative; overflow:hidden; display:flex; flex-direction:column; height:100%; min-width:0;
+    text-decoration:none; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
+  .svc:hover{transform:translateY(-3px); border-color:rgba(3,110,148,.48);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 24px 54px rgba(8,145,178,.20)}
+  .svc:hover h3{color:var(--cyan)}
+  .svc:active{transform:scale(.99)}
+  .svc .num{position:absolute; top:14px; right:24px; font-family:var(--mono); font-weight:700;
+    font-size:52px; color:rgba(27,64,105,.10); line-height:1}
+  .svc .ic-lg{width:52px; height:52px; border-radius:16px; display:grid; place-items:center; color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 10px 22px rgba(31,78,125,.20)}
+  .svc h3{font-size:20px; font-weight:800; margin:18px 0 0; letter-spacing:-.01em; transition:color .15s ease}
+  .svc p{color:var(--muted); font-size:15px; margin:10px 0 0}
+  .svc ul{margin:auto 0 0; padding:18px 0 0; list-style:none; display:flex; flex-wrap:wrap; gap:7px}
+  .svc li{font-size:12.5px; font-weight:600; color:var(--muted); padding:5px 12px; border-radius:999px;
+    border:1px solid var(--line-soft); background:rgba(228,240,252,.80)}
+
+  /* phương châm */
+  .creed{padding:44px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:34px; align-items:center;
+    position:relative; overflow:hidden}
+  .creed::before{content:""; position:absolute; width:420px; height:280px; left:-140px; bottom:-160px;
+    background:radial-gradient(closest-side, rgba(255,138,148,.40), transparent); pointer-events:none}
+  .creed::after{content:""; position:absolute; width:420px; height:280px; right:-140px; top:-160px;
+    background:radial-gradient(closest-side, rgba(94,213,242,.40), transparent); pointer-events:none}
+  .creed .cat2{width:116px; position:relative; z-index:1}
+  .creed h2{position:relative; z-index:1}
+  .creed p{color:var(--muted); margin:12px 0 0; font-size:16px; max-width:36em; position:relative; z-index:1}
+  .creed p strong{color:var(--ink)}
+  .creed .btn{position:relative; z-index:1}
+
+  /* tool */
+  .tool-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:52px; align-items:center}
+  .free{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#046c4e;
+    background:rgba(16,185,129,.13); border:1px solid rgba(5,150,105,.32);
+    padding:6px 14px; border-radius:999px; margin-bottom:18px}
+  .tool-copy p{color:var(--muted); font-size:16px; margin:16px 0 0}
+  .tool-copy p strong{color:var(--ink)}
+  .feat{margin:26px 0 0; padding:0; list-style:none; display:grid; gap:4px}
+  .feat li{display:flex; gap:14px; padding:12px 4px; border-bottom:1px solid var(--line-soft); align-items:flex-start}
+  .feat li:last-child{border-bottom:none}
+  .feat .ic{width:34px; height:34px; flex:none; border-radius:50%; display:grid; place-items:center; color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35); margin-top:2px}
+  .feat b{display:block; font-size:15.5px; font-weight:700; line-height:1.4; color:var(--ink)}
+  .feat span{color:var(--faint); font-size:13.5px}
+  .tool-cta{display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:28px}
+  .tool-cta small{color:var(--faint); font-size:13px; font-weight:500}
+  .hud-card{padding:36px 30px 30px; text-align:center; position:relative; overflow:hidden}
+  .hud-card::before{content:""; position:absolute; inset:auto -20% -55% -20%; height:75%;
+    background:radial-gradient(closest-side, rgba(94,213,242,.42), transparent); pointer-events:none}
+  .hud-ring{position:relative; width:228px; height:228px; margin:2px auto 0; display:grid; place-items:center}
+  .hud-ring svg.rings{position:absolute; inset:0; animation:spin 70s linear infinite}
+  .hud-ring .chip-logo{transform:scale(2.05)}
+  .hud-card h3{font-size:19px; font-weight:800; margin:26px 0 0; position:relative}
+  .hud-card p{color:var(--faint); font-size:13.5px; margin:8px auto 0; max-width:26em; position:relative}
+  .hud-meta{display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:20px; position:relative}
+  .hud-meta span{font-family:var(--mono); font-size:11.5px; font-weight:500; color:var(--muted);
+    border:1px solid var(--line-soft); background:rgba(255,255,255,.80); padding:5px 12px; border-radius:999px}
+
+  /* bảo hành + kênh */
+  .duo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:stretch}
+  .panel{padding:32px; height:100%; min-width:0}
+  .panel h3{font-size:20px; font-weight:800; margin:0; letter-spacing:-.01em}
+  .panel > p{color:var(--muted); font-size:15px; margin:10px 0 0}
+  .warranty{margin:22px 0 0; padding:0; list-style:none; display:grid; gap:14px}
+  .warranty li{display:flex; gap:12px; font-size:15px; color:var(--muted); align-items:flex-start}
+  .warranty svg{color:#047857; flex:none; margin-top:3px}
+  .warranty b{color:var(--ink); font-weight:700}
+  .series{margin:22px 0 0; padding:0; list-style:none; display:grid; gap:4px}
+  .series li{border-bottom:1px solid var(--line-soft)}
+  .series li:last-child{border-bottom:none}
+  .series a{display:flex; align-items:center; gap:14px; padding:11px 2px; min-height:48px;
+    text-decoration:none; border-radius:10px}
+  .series a:hover b{color:var(--cyan)}
+  .series a:hover .go{color:var(--cyan); transform:translate(2px,-2px)}
+  .series .n{font-family:var(--mono); font-size:11.5px; color:var(--red); font-weight:700; flex:none}
+  .series b{font-size:15.5px; font-weight:700; transition:color .15s}
+  .series .desc{color:var(--faint); font-size:13.5px; margin-left:auto; text-align:right}
+  .series .go{color:var(--faint); flex:none; transition:color .15s, transform .15s}
+
+  .channels{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); grid-auto-rows:1fr; gap:14px; margin-top:18px; align-items:stretch}
+  .chan{display:flex; align-items:center; gap:14px; padding:18px 20px; text-decoration:none; border-radius:19px; height:100%; min-width:0;
+    transition:background .15s, transform .15s}
+  .chan:hover{background:linear-gradient(150deg, #ffffff, rgba(230,243,255,.92) 65%); transform:translateY(-2px)}
+  .chan .badge{width:44px; height:44px; flex:none; border-radius:14px; display:grid; place-items:center; color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+  .chan b{display:block; font-size:15px; font-weight:750; line-height:1.35}
+  .chan small{color:var(--faint); font-size:12.5px; font-weight:500; word-break:break-all}
+  .chan .go{margin-left:auto; color:var(--faint); flex:none}
+
+  /* liên hệ */
+  .contact{padding:48px 44px; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:44px;
+    position:relative; overflow:hidden}
+  .contact::before{content:""; position:absolute; width:460px; height:300px; right:-150px; bottom:-180px;
+    background:radial-gradient(closest-side, rgba(255,138,148,.38), transparent); pointer-events:none}
+  .contact p{color:var(--muted); font-size:16px; margin:16px 0 0; max-width:32em; position:relative}
+  .contact .hero-cta{position:relative}
+  .facts{display:grid; grid-auto-rows:1fr; gap:10px; position:relative; align-content:center; min-width:0}
+  .fact{display:flex; gap:14px; align-items:center; padding:16px 18px; border-radius:16px; min-width:0;
+    background:rgba(255,255,255,.74); border:1px solid var(--line-soft)}
+  .fact svg{color:var(--cyan); flex:none; margin-top:2px}
+  .fact small{display:block; font-size:11.5px; font-weight:700; letter-spacing:.07em; color:var(--faint); text-transform:uppercase}
+  .fact b{font-size:15.5px; font-weight:700; line-height:1.5; transition:color .15s ease}
+  .fact-link{text-decoration:none; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease}
+  .fact-link:hover{transform:translateY(-3px); border-color:rgba(3,110,148,.48); background:rgba(255,255,255,.94);
+    box-shadow:0 14px 30px rgba(8,145,178,.18)}
+  .fact-link:hover b{color:var(--cyan)}
+  .fact-link:active{transform:scale(.99)}
+  .svc p, .panel p, .chan b, .fact b, .answer p, .feat span{overflow-wrap:break-word}
+  .fact-link b{overflow-wrap:anywhere}
+  .chan > span, .fact > span, .feat li > span{min-width:0}
+
+  footer{padding:38px 0 46px; border-top:1px solid var(--line-soft); margin-top:24px}
+  .foot{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  .foot p{color:var(--faint); font-size:13.5px; margin:0}
+  .foot .right{margin-left:auto; display:flex; align-items:center; gap:10px; color:var(--faint); font-size:13.5px}
+  .foot .cat3{width:44px; flex:none}
+
+  @media (max-width: 920px){
+    .hero{grid-template-columns:minmax(0,1fr); gap:44px; padding:48px 0 44px}
+    .stage{max-width:540px; width:100%; margin-inline:auto}
+    .symptoms, .tool-grid, .duo, .contact{grid-template-columns:minmax(0,1fr)}
+    .tool-grid{gap:36px}
+    .channels{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .creed{grid-template-columns:minmax(0,1fr); gap:22px; padding:34px 28px}
+    .creed .cat2{width:86px}
+    .contact{padding:36px 28px; gap:30px}
+    .nav nav{display:none}
+    .nav .btn{margin-left:auto}
+  }
+  @media (max-width: 720px){
+    .services{grid-template-columns:minmax(0,1fr)}
+    .svc{height:auto}
+  }
+  @media (max-width: 600px){
+    .wrap{width:calc(100% - 32px)}
+    section{padding:40px 0}
+    .services, .channels{grid-template-columns:minmax(0,1fr)}
+    .brand small{font-size:10.5px}
+    .answer{padding:26px 22px}
+    .svc, .panel{padding:26px 22px}
+    .stage{padding:40px 2px 66px}
+    .cat{width:94px; right:0; bottom:0}
+    .float-tag{left:0; top:0}
+    .sym{flex:none}
+    .creed .btn{justify-self:start}
+    .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .tile{font-size:11.5px; padding:9px 10px; gap:8px}
+    .tile .ic{width:26px; height:26px}
+    .hero-cta .btn{flex:1 1 auto}
+    .answer .btn, .creed .btn, .tool-cta .btn{width:100%; justify-self:stretch; align-self:stretch}
+    .tool-cta small{width:100%; text-align:center}
+    .series .desc{display:none}
+    .series .go{margin-left:auto}
+    .foot .right{margin-left:0}
+  }
+  @media (max-width: 400px){
+    .wrap{width:calc(100% - 24px)}
+    .nav{gap:8px; padding:8px 8px 8px 12px}
+    .brand{gap:9px}
+    .brand b{font-size:15px}
+    .brand small{font-size:9.5px}
+    .nav .btn{padding:9px 14px; font-size:13px}
+    h1{font-size:34px}
+    .place{font-size:12px}
+    .tiles{gap:7px}
+    .tile{padding:8px}
+    .hud-ring{width:200px; height:200px}
+    .btn{padding:12px 16px; font-size:14.5px}
+    .chan{padding:16px}
+  }
+  @media (max-width: 360px){
+    .nav .btn{padding:9px 12px}
+    .nav .btn svg{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+<div class="gridlines" aria-hidden="true"></div>
+<!-- mèo linh vật ThanhAnTech: tròn trịa, mắt to, đuôi USB, thẻ TA đỏ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3edf8"/><stop offset=".55" stop-color="#c3d4e8"/><stop offset="1" stop-color="#a9bed8"/>
+    </linearGradient>
+    <linearGradient id="catEye" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173a5e"/><stop offset=".52" stop-color="#0b6f92"/><stop offset="1" stop-color="#35c4e8"/>
+    </linearGradient>
+    <linearGradient id="catRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f04350"/><stop offset="1" stop-color="#c01422"/>
+    </linearGradient>
+    <linearGradient id="catUsb" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4f8fc"/><stop offset=".5" stop-color="#c9d6e4"/><stop offset="1" stop-color="#93a8bf"/>
+    </linearGradient>
+    <clipPath id="catHeadClip"><ellipse cx="76" cy="68" rx="50" ry="42"/></clipPath>
+
+    <g id="ta-cat">
+      <!-- đuôi cuộn, đầu đuôi là đầu cắm USB -->
+      <path d="M108 144c30 5 50-10 47-35-1.4-11-6-18-12-22" fill="none" stroke="#8fa6c2" stroke-width="19" stroke-linecap="round"/>
+      <path d="M108 144c30 5 50-10 47-35-1.4-11-6-18-12-22" fill="none" stroke="#c3d4e8" stroke-width="14" stroke-linecap="round"/>
+      <path d="M138 140c4-3 7-7 9-12M150 118c4-1 7 0 9 2" fill="none" stroke="#8fa6c2" stroke-width="5" stroke-linecap="round"/>
+      <g transform="rotate(16 143 72)">
+        <rect x="136" y="80" width="14" height="12" rx="4" fill="#0b7ea6"/>
+        <rect x="130" y="52" width="26" height="30" rx="5" fill="url(#catUsb)" stroke="#7d93ad" stroke-width="2"/>
+        <rect x="135" y="57" width="16" height="17" rx="3" fill="#1293bd"/>
+        <rect x="138" y="60" width="4" height="7" rx="1.5" fill="#bdeffc"/>
+        <rect x="145" y="60" width="4" height="7" rx="1.5" fill="#bdeffc"/>
+      </g>
+      <!-- thân tròn trịa -->
+      <ellipse cx="76" cy="124" rx="45" ry="35" fill="url(#catFur)" stroke="#7d93ad" stroke-width="2.5"/>
+      <ellipse cx="76" cy="131" rx="27" ry="25" fill="#fdfefe"/>
+      <!-- tai nhỏ tròn -->
+      <path d="M37 52Q27 22 39 17q14-5 27 17Z" fill="url(#catFur)" stroke="#7d93ad" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M115 52q10-30-2-35-14-5-27 17Z" fill="url(#catFur)" stroke="#7d93ad" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M40 44q-5-17 1-20 8-3 16 10Z" fill="#ffb3ba"/>
+      <path d="M112 44q5-17-1-20-8-3-16 10Z" fill="#ffb3ba"/>
+      <!-- đầu to tròn -->
+      <ellipse cx="76" cy="68" rx="50" ry="42" fill="url(#catFur)" stroke="#7d93ad" stroke-width="2.5"/>
+      <g clip-path="url(#catHeadClip)">
+        <circle cx="116" cy="34" r="27" fill="#93aac6"/>
+        <ellipse cx="76" cy="112" rx="52" ry="16" fill="#b7c9de" opacity=".55"/>
+      </g>
+      <g stroke="#7d93ad" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8">
+        <path d="M62 32q1 6 0 11M76 29q0 7 0 12M90 32q-1 6 0 11"/>
+      </g>
+      <ellipse cx="76" cy="88" rx="29" ry="19" fill="#fdfefe"/>
+      <!-- má hồng -->
+      <ellipse cx="37" cy="87" rx="10.5" ry="6" fill="#ff9aa6" opacity=".62" transform="rotate(-8 37 87)"/>
+      <ellipse cx="115" cy="87" rx="10.5" ry="6" fill="#ff9aa6" opacity=".62" transform="rotate(8 115 87)"/>
+      <!-- mũi, miệng nhỏ -->
+      <path d="M70.5 81q5.5-3 11 0-1 6-5.5 7.5Q71.5 87 70.5 81Z" fill="#f46374"/>
+      <path d="M76 88.5v3m0 0c-1.8 3.6-7.5 4-10 .8m10-.8c1.8 3.6 7.5 4 10 .8" fill="none" stroke="#546a86" stroke-width="2.4" stroke-linecap="round"/>
+      <g stroke="#8fa6c2" stroke-width="2.2" stroke-linecap="round" fill="none">
+        <path d="M18 80q10 1 18 4M20 94q9-2 16-3M134 80q-10 1-18 4M132 94q-9-2-16-3"/>
+      </g>
+      <!-- tay nhỏ -->
+      <ellipse cx="40" cy="126" rx="10" ry="16" fill="#c3d4e8" stroke="#7d93ad" stroke-width="2.2" transform="rotate(18 40 126)"/>
+      <ellipse cx="112" cy="126" rx="10" ry="16" fill="#c3d4e8" stroke="#7d93ad" stroke-width="2.2" transform="rotate(-18 112 126)"/>
+      <!-- vòng cổ đỏ + thẻ chip TA -->
+      <path d="M43 101q33 17 66 0l-4 12q-29 14-58 0Z" fill="url(#catRed)"/>
+      <g stroke="#e02633" stroke-width="3" stroke-linecap="round">
+        <path d="M66 108v5M76 107v5M86 108v5M66 140v5M76 141v5M86 140v5M57 118h5M57 128h5M57 137h5M90 118h5M90 128h5M90 137h5"/>
+      </g>
+      <rect x="62" y="112" width="28" height="28" rx="8" fill="url(#catRed)" stroke="#fff" stroke-width="2.5"/>
+      <text x="76" y="131" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="900" fill="#fff">TA</text>
+      <!-- chân + đệm thịt hồng -->
+      <ellipse cx="47" cy="154" rx="17" ry="8.5" fill="#fdfefe" stroke="#7d93ad" stroke-width="2.2"/>
+      <ellipse cx="105" cy="154" rx="17" ry="8.5" fill="#fdfefe" stroke="#7d93ad" stroke-width="2.2"/>
+      <g fill="#ffb3ba">
+        <ellipse cx="47" cy="155" rx="6" ry="3.6"/><circle cx="37" cy="151" r="2.6"/><circle cx="47" cy="149.5" r="2.6"/><circle cx="57" cy="151" r="2.6"/>
+        <ellipse cx="105" cy="155" rx="6" ry="3.6"/><circle cx="95" cy="151" r="2.6"/><circle cx="105" cy="149.5" r="2.6"/><circle cx="115" cy="151" r="2.6"/>
+      </g>
+    </g>
+
+    <g id="ta-cat-eyes">
+      <ellipse cx="54" cy="70" rx="10" ry="12.5" fill="url(#catEye)"/>
+      <ellipse cx="98" cy="70" rx="10" ry="12.5" fill="url(#catEye)"/>
+      <ellipse cx="54" cy="71" rx="5" ry="8" fill="#10263f"/>
+      <ellipse cx="98" cy="71" rx="5" ry="8" fill="#10263f"/>
+      <circle cx="50.5" cy="64.5" r="3.6" fill="#fff"/>
+      <circle cx="94.5" cy="64.5" r="3.6" fill="#fff"/>
+      <circle cx="58.5" cy="76" r="2" fill="#d9f6ff"/>
+      <circle cx="102.5" cy="76" r="2" fill="#d9f6ff"/>
+      <path d="M43 61q-4-2-6-6M109 61q4-2 6-6" fill="none" stroke="#33465f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g id="ta-cat-eyes-happy">
+      <path d="M43 73q11-13 22 0M87 73q11-13 22 0" fill="none" stroke="#173a5e" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="wrap">
+  <div class="nav glass">
+    <a class="brand" href="#top" aria-label="ThanhAnTech — về đầu trang">
+      <span class="chip-logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="core">TA</span></span>
+      <span><b>Thanh<em>An</em>Tech</b><small>IT Supports tại Đà Nẵng</small></span>
+    </a>
+    <nav aria-label="Mục lục">
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#tool">Tool AIO</a>
+      <a href="#kenh">Kênh video</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a class="btn btn-red" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.2 5.5c.4-.4-.1-.6-.6-.2L6.2 12.5 1.3 11c-1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.4 1.7.2 1.1 2.3Z"/></svg>
+      Telegram
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div>
+      <span class="place"><span class="dot"></span>IT Supports tại Đà Nẵng · hỗ trợ online</span>
+      <h1>Máy hư đừng lo.<br /><span class="red">Giúp đỡ trước,</span><br /><span class="cyan">khách hàng sau.</span></h1>
+      <p class="lede">Mình nhận sửa chữa, mua bán <strong>laptop &amp; PC</strong>, cài Windows và phần mềm online, thu mua máy cũ. Cứ nhắn Telegram hoặc Facebook trước — lỗi nhẹ mình hướng dẫn bạn tự xử lý, cần kiểm tra máy thì hẹn gặp khi cần.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.2 5.5c.4-.4-.1-.6-.6-.2L6.2 12.5 1.3 11c-1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.4 1.7.2 1.1 2.3Z"/></svg>
+          Nhắn Telegram hỏi lỗi
+        </a>
+        <a class="btn btn-glass" href="#tool">Tải tool AIO miễn phí</a>
+      </div>
+      <ul class="promises">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hỗ trợ từ xa: sửa xong mới lấy tiền</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tool tự phát triển, không pass</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Video mẹo hay mỗi ngày</li>
+      </ul>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <svg class="hud" viewBox="0 0 340 340" fill="none">
+        <circle cx="170" cy="170" r="162" stroke="rgba(8,145,178,.38)" stroke-width="1.5" stroke-dasharray="4 14"/>
+        <circle cx="170" cy="170" r="132" stroke="rgba(8,145,178,.58)" stroke-width="2" stroke-dasharray="90 40 200 60" stroke-linecap="round"/>
+        <circle cx="170" cy="170" r="104" stroke="rgba(216,31,44,.42)" stroke-width="1.5" stroke-dasharray="2 10"/>
+      </svg>
+      <div class="float-tag glass"><span class="pulse"></span>Đang nhận máy</div>
+      <div class="laptop">
+        <div class="screen glass">
+          <div class="screen-inner">
+            <div class="win-bar"><i></i><i></i><i></i><span>ThanhAnTech AIO</span></div>
+            <div class="tool-head">
+              <span class="chip-logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="core">TA</span></span>
+              <span><b>Kiểm tra máy toàn diện</b><small>Chữ tiếng Việt, ai cũng dùng được</small></span>
+            </div>
+            <div class="tiles">
+              <span class="tile"><span class="ic ic-c"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>Test phần cứng</span>
+              <span class="tile"><span class="ic ic-r"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z"/></svg></span>Tối ưu Windows</span>
+              <span class="tile"><span class="ic ic-g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg></span>Cài phần mềm</span>
+              <span class="tile"><span class="ic ic-y"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg></span>Sao lưu · Khôi phục</span>
+              <span class="tile"><span class="ic ic-p"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="2" width="8" height="8" rx="1.5"/><path d="M12 10v5m0 0-3 3m3-3 3 3M9 21h.01M15 21h.01M12 18v3"/></svg></span>USB cài Windows</span>
+              <span class="tile"><span class="ic ic-b"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="17" height="9" rx="2.5"/><path d="M22 11v3M6 11.5v2M10 11.5v2"/></svg></span>Kiểm tra pin</span>
+            </div>
+            <div class="progress">
+              <div class="track"><div class="fill"></div></div>
+              <p><span>ĐANG KIỂM TRA MÁY…</span><span>78%</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <!-- mèo linh vật -->
+      <svg class="cat" viewBox="0 0 168 168" role="img" aria-label="Mèo linh vật ThanhAnTech"><use href="#ta-cat"/><use href="#ta-cat-eyes"/></svg>
+    </div>
+  </div>
+
+  <!-- MÁY ĐANG BỊ GÌ -->
+  <section class="wrap" id="benh">
+    <div class="sec-head">
+      <h2>Máy của bạn đang <span class="cyan">bị gì?</span></h2>
+      <p>Chọn đúng triệu chứng, mình chỉ trước cách kiểm tra an toàn tại nhà. Chưa hết lỗi thì nhắn mình, đừng vội tháo máy hay cài lại Windows.</p>
+    </div>
+    <div class="symptoms">
+      <div class="sym-list" id="symList" role="group" aria-label="Chọn triệu chứng của máy"></div>
+      <article class="answer glass" aria-live="polite">
+        <span class="tag" id="ansTag"></span>
+        <h3 id="ansTitle"></h3>
+        <p id="ansBody"></p>
+        <div class="warn" id="ansWarn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Zm0 7v4m0 3.5v.5"/></svg>
+          <span id="ansWarnText"></span>
+        </div>
+        <div class="spacer"></div>
+        <a class="btn btn-cyan" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">Chưa hết lỗi — nhắn mình</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- DỊCH VỤ -->
+  <section class="wrap" id="dich-vu">
+    <div class="sec-head">
+      <h2>Bốn việc mình làm <span class="red">hằng ngày</span></h2>
+      <p>Mình hỗ trợ máy tính ở Đà Nẵng, nhận việc qua Telegram và Facebook, hỗ trợ online và hẹn gặp khi cần kiểm tra máy. Báo đúng lỗi, đúng việc cần làm — máy còn dùng tốt thì mình khuyên dùng tiếp, không vẽ thêm bệnh.</p>
+    </div>
+    <div class="services">
+      <a class="svc glass" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener" aria-label="Nhắn Telegram về sửa chữa laptop và PC">
+        <span class="num" aria-hidden="true">01</span>
+        <span class="ic-lg ic-r"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></svg></span>
+        <h3>Sửa chữa laptop &amp; PC</h3>
+        <p>Máy không lên nguồn, màn hình xanh, nóng tắt ngang, chậm bất thường… Kiểm tra ra đúng nguyên nhân rồi mới sửa, vệ sinh và tra keo tản nhiệt cho máy chạy mát lại.</p>
+        <ul><li>Chẩn đoán lỗi</li><li>Vệ sinh · tra keo</li><li>Nâng cấp RAM, SSD</li><li>Thay pin, màn hình</li></ul>
+      </a>
+      <a class="svc glass" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener" aria-label="Nhắn Telegram về mua bán laptop và PC">
+        <span class="num" aria-hidden="true">02</span>
+        <span class="ic-lg ic-c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20l-1.5-4h-17L2 19Z"/></svg></span>
+        <h3>Mua bán laptop &amp; PC</h3>
+        <p>Máy học tập, văn phòng, gaming, MacBook — cấu hình ghi rõ, tình trạng nói thẳng. Bạn cứ nói nhu cầu và ngân sách, mình chọn máy vừa tiền thay vì máy đắt nhất.</p>
+        <ul><li>Tư vấn theo nhu cầu</li><li>Giá inbox</li><li>Bảo hành rõ ràng</li><li>Hẹn xem máy khi cần</li></ul>
+      </a>
+      <a class="svc glass" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener" aria-label="Nhắn Telegram về cài Windows và phần mềm online">
+        <span class="num" aria-hidden="true">03</span>
+        <span class="ic-lg ic-b"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm9.5-1.3L21 3v8.5h-8.5V4.2ZM3 13.5h7.5v7.1L3 19.5v-6Zm9.5 0H21V22l-8.5-1.2v-7.3Z"/></svg></span>
+        <h3>Cài Windows &amp; phần mềm online</h3>
+        <p>Ở đâu cũng cài được qua mạng: Windows sạch, đủ driver, phần mềm cần dùng, giữ nguyên dữ liệu ổ D. Xong xuôi máy chạy ổn bạn mới thanh toán.</p>
+        <ul><li>Windows 10 · 11</li><li>Đủ driver</li><li>Phần mềm văn phòng</li><li>Giữ dữ liệu</li></ul>
+      </a>
+      <a class="svc glass" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener" aria-label="Nhắn Telegram về thu mua laptop và PC cũ">
+        <span class="num" aria-hidden="true">04</span>
+        <span class="ic-lg ic-y"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg></span>
+        <h3>Thu mua laptop &amp; PC cũ</h3>
+        <p>Máy không dùng nữa hoặc muốn lên đời, gửi cấu hình và tình trạng qua Telegram, mình báo giá thu mua. Máy lỗi, máy xác cũng cứ hỏi trước khi bán ve chai.</p>
+        <ul><li>Báo giá qua Telegram</li><li>Máy lỗi cũng nhận hỏi</li><li>Lên đời bù chênh lệch</li></ul>
+      </a>
+    </div>
+  </section>
+
+  <!-- PHƯƠNG CHÂM -->
+  <section class="wrap" style="padding-top:8px">
+    <div class="creed glass">
+      <svg class="cat2" viewBox="0 0 168 168" aria-hidden="true"><use href="#ta-cat"/><use href="#ta-cat-eyes-happy"/></svg>
+      <div>
+        <h2>Sửa xong <span class="cyan">mới lấy tiền</span></h2>
+        <p>Hỗ trợ từ xa mình <strong>không nhận tiền trước</strong> khi vấn đề chưa giải quyết. Xử lý xong, máy chạy ổn, lúc đó tiền cà phê tính sau cũng chưa muộn. Đó là cách mình làm từ đầu tới giờ.</p>
+      </div>
+      <a class="btn btn-red" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">Hỏi lỗi miễn phí</a>
+    </div>
+  </section>
+
+  <!-- TOOL AIO -->
+  <section class="wrap" id="tool">
+    <div class="tool-grid">
+      <div class="tool-copy">
+        <span class="free"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Miễn phí · không pass · không khóa máy</span>
+        <h2>ThanhAnTech AIO —<br />bộ đồ nghề <span class="red">tự phát triển</span></h2>
+        <p>Tool Windows do mình tự phát triển và dùng mỗi ngày khi sửa máy cho khách, nay mở cho mọi người tải về. <strong>Chữ tiếng Việt dễ hiểu</strong>, chức năng nào cũng báo đang làm tới đâu, giao diện kính mờ sáng tối theo Windows.</p>
+        <ul class="feat">
+          <li><span class="ic ic-c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+            <span><b>Kiểm tra phần cứng</b><span>CPU, RAM, ổ cứng, độ chai pin — liệt kê từng linh kiện, mua máy cũ test ngay trước khi chốt.</span></span></li>
+          <li><span class="ic ic-r"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z"/></svg></span>
+            <span><b>Tối ưu Windows</b><span>Dọn rác, tắt chạy ngầm thừa, máy nhẹ hơn mà không đụng vào dữ liệu của bạn.</span></span></li>
+          <li><span class="ic ic-g"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg></span>
+            <span><b>Cài phần mềm tự động</b><span>Quét mạng ngay từ đầu, không mạng thì dùng bản offline, không bắt bạn chờ.</span></span></li>
+          <li><span class="ic ic-p"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="2" width="8" height="8" rx="1.5"/><path d="M12 10v5m0 0-3 3m3-3 3 3M9 21h.01M15 21h.01M12 18v3"/></svg></span>
+            <span><b>USB cài Windows · sao lưu, khôi phục</b><span>Tạo USB cài đặt, sao lưu hệ thống để lúc máy dở chứng còn đường quay lại.</span></span></li>
+        </ul>
+        <div class="tool-cta">
+          <a class="btn btn-cyan" href="https://github.com/DontaskLDK/ThanhAnTech_AIO-Releases/releases/download/v12.8.79/ThanhAnTech_AIO_V4_2_Public.exe" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>
+            Tải bản mới nhất trên GitHub
+          </a>
+          <small>Bản V4.2 cho Windows · tự báo khi có bản mới</small>
+        </div>
+      </div>
+      <div class="hud-card glass" aria-hidden="true">
+        <div class="hud-ring">
+          <svg class="rings" viewBox="0 0 228 228" fill="none">
+            <circle cx="114" cy="114" r="108" stroke="rgba(8,145,178,.42)" stroke-width="1.5" stroke-dasharray="3 12"/>
+            <circle cx="114" cy="114" r="88" stroke="rgba(8,145,178,.68)" stroke-width="2.5" stroke-dasharray="120 36 240 56" stroke-linecap="round"/>
+            <circle cx="114" cy="114" r="70" stroke="rgba(216,31,44,.48)" stroke-width="1.5" stroke-dasharray="2 9"/>
+            <circle cx="114" cy="6" r="3.5" fill="#0891b2"/>
+            <circle cx="202" cy="170" r="3" fill="#d81f2c"/>
+          </svg>
+          <span class="chip-logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="core">TA</span></span>
+        </div>
+        <h3>Phát triển bởi Lê Khánh &amp; Hana</h3>
+        <p>Kính mờ pha HUD công nghệ, nhẹ máy, cập nhật đều — lỗi người dùng báo là sửa ở bản sau.</p>
+        <div class="hud-meta"><span>WINDOWS 10 / 11</span><span>TIẾNG VIỆT</span><span>SÁNG · TỐI</span><span>KHÔNG PASS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BẢO HÀNH + KÊNH -->
+  <section class="wrap" id="kenh">
+    <div class="duo">
+      <article class="panel glass">
+        <h3>Mua máy cũ, bảo hành nói trước</h3>
+        <p>Không mập mờ sau khi bán. Điều khoản máy cũ mình bán:</p>
+        <ul class="warranty">
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Bảo hành 3–6 tháng</b> tùy máy; máy còn bảo hành hãng thì theo hãng.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.3M21 3v6h-6"/></svg><span><b>Đổi máy khác trong 3 ngày đầu</b> nếu không hợp, chênh lệch bù theo giá máy đổi, không thêm phí.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Lỗi phần nào bảo hành phần đó, <b>xử lý 1–3 ngày</b>, có gia hạn tùy hiện trạng máy.</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Máy thường đã <b>vệ sinh, tra keo</b> trước khi giao; máy còn bảo hành hãng dài đa số chưa mở.</span></li>
+        </ul>
+      </article>
+      <article class="panel glass">
+        <h3>Video mỗi ngày, ai cũng làm theo được</h3>
+        <p>Kênh chính Facebook Thanh An Technology chia sẻ đúng những lỗi khách hay gặp nhất, từng bước rõ ràng:</p>
+        <ul class="series">
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem seri Mẹo hay trên Facebook Thanh An Technology"><span class="n">S1</span><b>Mẹo hay</b><span class="desc">thủ thuật Windows</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem seri Fix lỗi Windows trên Facebook Thanh An Technology"><span class="n">S2</span><b>Fix lỗi Windows</b><span class="desc">sửa lỗi tận gốc</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem seri Cập nhật kiến thức máy tính trên Facebook Thanh An Technology"><span class="n">S3</span><b>Cập nhật kiến thức máy tính</b><span class="desc">so sánh linh kiện</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+          <li><a href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Xem seri Tin công nghệ trên Facebook Thanh An Technology"><span class="n">S4</span><b>Tin công nghệ</b><span class="desc">tin nóng trong tuần</span><svg class="go" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="channels">
+      <a class="chan glass" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">
+        <span class="badge" style="background:linear-gradient(145deg,#3fc6f5,#1287c9)"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 18.8 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.2 5.5c.4-.4-.1-.6-.6-.2L6.2 12.5 1.3 11c-1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.4 1.7.2 1.1 2.3Z"/></svg></span>
+        <span><b>Telegram</b><small>@THANHANTECHNOLOGY</small></span>
+        <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="chan glass" href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener">
+        <span class="badge" style="background:linear-gradient(145deg,#2f8cff,#1457d9)"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h2.7l.4-3.2H14V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2C16.9 4.1 15.9 4 14.8 4 12.4 4 10.8 5.5 10.8 8.2v2.6H8V14h2.8v8H14Z"/></svg></span>
+        <span><b>Facebook</b><small>Thanh An Technology</small></span>
+        <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="chan glass" href="https://youtube.com/@ThanhAnTechDN" target="_blank" rel="noopener">
+        <span class="badge" style="background:linear-gradient(145deg,#ff4d4d,#c40000)"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.7 2 12 2 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8 1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg></span>
+        <span><b>YouTube</b><small>@ThanhAnTechDN</small></span>
+        <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="chan glass" href="https://tiktok.com/@thanhan.technology" target="_blank" rel="noopener">
+        <span class="badge" style="background:linear-gradient(145deg,#0e7490,#be185d)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a5 5 0 0 1-3.5-4.3h-3.4v13.2a2.9 2.9 0 1 1-2-2.7V9.1a6.3 6.3 0 1 0 5.4 6.2V8.6a8.3 8.3 0 0 0 4.9 1.6V6.8c-.5 0-1-.2-1.4-.5Z"/></svg></span>
+        <span><b>TikTok</b><small>@thanhan.technology</small></span>
+        <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="chan glass" href="https://instagram.com/thanhantech" target="_blank" rel="noopener">
+        <span class="badge" style="background:linear-gradient(145deg,#f9a03f,#d62976 55%,#6d3fd4)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+        <span><b>Instagram</b><small>@thanhantech</small></span>
+        <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="chan glass" href="https://threads.com/@thanhantechdn" target="_blank" rel="noopener">
+        <span class="badge" style="background:linear-gradient(145deg,#64748b,#46586e)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.6"/><path d="M15.6 12c0 2 .8 3.4 2.4 3.4 1.4 0 2.4-1.2 2.4-3.2 0-4.6-3.6-8.2-8.6-8.2C7 4 3.4 7.4 3.4 12S7 20 11.8 20c2.3 0 4.3-.8 5.8-2.2"/></svg></span>
+        <span><b>Threads</b><small>@thanhantechdn</small></span>
+        <svg class="go" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- LIÊN HỆ -->
+  <section class="wrap" id="lien-he" style="padding-top:8px">
+    <div class="contact glass">
+      <div>
+        <h2>Máy có vấn đề?<br /><span class="red">Cứ nhắn trước đã.</span></h2>
+        <p>Kể rõ máy gì, lỗi ra sao, chụp kèm màn hình nếu được. Mình đọc rồi chỉ cách xử lý — nhiều lỗi hết ngay qua vài tin nhắn, không tốn đồng nào.</p>
+        <div class="hero-cta">
+          <a class="btn btn-red" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.2 5.5c.4-.4-.1-.6-.6-.2L6.2 12.5 1.3 11c-1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.4 1.7.2 1.1 2.3Z"/></svg>
+            Nhắn Telegram
+          </a>
+          <a class="btn btn-glass" href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener">Inbox Facebook</a>
+        </div>
+      </div>
+      <div class="facts">
+        <a class="fact fact-link" href="https://facebook.com/Thanhantechdalatcenter" target="_blank" rel="noopener" aria-label="Mở Facebook Thanh An Technology">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h2.7l.4-3.2H14V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2C16.9 4.1 15.9 4 14.8 4 12.4 4 10.8 5.5 10.8 8.2v2.6H8V14h2.8v8H14Z"/></svg>
+          <span><small>Facebook</small><b>Thanh An Technology</b></span>
+        </a>
+        <a class="fact fact-link" href="https://t.me/THANHANTECHNOLOGY" target="_blank" rel="noopener" aria-label="Mở Telegram ThanhAnTech">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.2 5.5c.4-.4-.1-.6-.6-.2L6.2 12.5 1.3 11c-1-.3-1.1-1 .2-1.5l19.3-7.4c.9-.4 1.7.2 1.1 2.3Z"/></svg>
+          <span><small>Telegram</small><b>t.me/THANHANTECHNOLOGY</b></span>
+        </a>
+        <div class="fact">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 21h20M12 17v4"/></svg>
+          <span><small>Đà Nẵng · online</small><b>Nhắn trước, hẹn gặp khi cần — sửa xong mới lấy tiền</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="chip-logo" aria-hidden="true" style="transform:scale(.82)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="core">TA</span></span>
+    <p><strong style="color:var(--muted)">ThanhAnTech</strong> — IT Supports tại Đà Nẵng · Sửa chữa, mua bán laptop &amp; PC, cài đặt Windows.</p>
+    <span class="right">
+      <svg class="cat3" viewBox="0 0 168 168" aria-hidden="true"><use href="#ta-cat"/><use href="#ta-cat-eyes"/></svg>
+      Giúp đỡ trước, khách hàng sau.
+    </span>
+  </div>
+</footer>
+
+<script>
+  var SYMPTOMS = [
+    {
+      label: "Khởi động lâu, RAM bị ăn gần hết",
+      tag: "LỖI PHỔ BIẾN NHẤT",
+      title: "Thường là ứng dụng chạy ngầm lúc đăng nhập",
+      body: "Nhấn Windows + I, vào Apps rồi Startup, tắt công tắc của ứng dụng không cần dùng ngay. Muốn kỹ hơn, mở Task Manager, mục Startup apps: ứng dụng nào ghi High impact mà ít dùng thì chọn Disable. Khởi động lại máy để kiểm tra — máy sẽ nhẹ hơn vì ít ứng dụng tranh RAM lúc mới bật.",
+      warn: "Tắt khởi động không phải gỡ ứng dụng, cần vẫn mở bình thường. Đừng tắt ứng dụng bảo mật hay ứng dụng dùng hằng ngày."
+    },
+    {
+      label: "Màn hình xanh, tự khởi động lại",
+      tag: "CẦN ĐỌC MÃ LỖI",
+      title: "Chụp lại mã lỗi trước khi làm bất cứ điều gì",
+      body: "Màn hình xanh luôn hiện một mã lỗi ở dưới cùng — mã đó chỉ thẳng nguyên nhân: driver, RAM hay ổ cứng. Chụp rõ màn hình gửi mình, kèm việc bạn vừa làm trước khi lỗi (cài phần mềm, cập nhật Windows, gắn thêm RAM…). Đoán đúng bệnh thì sửa một lần là xong.",
+      warn: "Đừng cài lại Windows ngay: lỗi phần cứng thì cài lại bao nhiêu lần cũng xanh tiếp, mà dữ liệu lại rủi ro."
+    },
+    {
+      label: "Bấm nguồn không lên, quạt không quay",
+      tag: "KIỂM TRA NGUỒN TRƯỚC",
+      title: "Loại trừ sạc và điện dư trong máy",
+      body: "Thử ổ điện khác và để ý đèn trên cục sạc, đèn báo sạc trên máy. Sau đó rút sạc, giữ nút nguồn khoảng 20 giây để xả điện dư, cắm sạc lại rồi bật. Rất nhiều máy tưởng chết main hoá ra chỉ kẹt nguồn hoặc sạc hỏng.",
+      warn: "Máy có mùi khét, pin phồng đẩy kênh mặt kê tay thì ngừng cắm sạc và nhắn mình ngay để hẹn kiểm tra, đừng cố bật tiếp."
+    },
+    {
+      label: "Cắm ổ cứng ngoài mà không hiện",
+      tag: "GIỮ DỮ LIỆU LÀ TRƯỚC TIÊN",
+      title: "Đừng vội Format — xem Disk Management đã",
+      body: "Thử cổng USB và dây cáp khác trước. Vẫn không hiện thì chuột phải nút Start, mở Disk Management xem máy có nhận ổ không: nhiều khi ổ vẫn còn nguyên, chỉ mất ký tự ổ đĩa và gán lại là hiện. Chụp màn hình Disk Management gửi mình xem cùng bạn.",
+      warn: "Windows hỏi Format ổ thì bấm Hủy. Format là mất dữ liệu, trong khi lỗi gốc thường nhẹ hơn nhiều."
+    },
+    {
+      label: "Máy nóng, quạt hú, chơi game tụt FPS",
+      tag: "TẢN NHIỆT XUỐNG CẤP",
+      title: "Bụi và keo tản nhiệt khô là thủ phạm quen mặt",
+      body: "Kê máy cao cho thoáng khe hút gió, kiểm tra xem quạt còn thổi hơi nóng ra khe tản nhiệt không. Máy dùng vài năm chưa vệ sinh thì gần như chắc chắn cần vệ sinh và tra keo mới — làm xong nhiệt giảm rõ, FPS ổn định lại mà chưa cần nâng cấp gì.",
+      warn: "Đừng tháo máy nếu còn bảo hành hãng hoặc chưa từng mở laptop: gãy ngàm, đứt cáp màn hình là tốn hơn nhiều."
+    },
+    {
+      label: "Muốn cài lại Windows cho sạch",
+      tag: "LÀM ONLINE ĐƯỢC",
+      title: "Sao lưu dữ liệu trước, cài đặt tính sau",
+      body: "Chép dữ liệu quan trọng sang ổ D hoặc ổ ngoài, ghi lại phần mềm đang dùng. Tự cài thì dùng tool ThanhAnTech AIO tạo USB cài Windows; muốn chắc tay thì mình cài online: Windows sạch, đủ driver, phần mềm cần dùng, giữ nguyên ổ D.",
+      warn: "Máy đời mới cơ bản không cài được Windows 7 vì không còn driver hỗ trợ — cứ để Windows 10 hoặc 11 cho ổn định."
+    },
+    {
+      label: "Có máy cũ muốn bán hoặc lên đời",
+      tag: "THU MUA TẬN TÂM",
+      title: "Gửi cấu hình, mình báo giá thu mua",
+      body: "Chụp màn hình thông tin máy (CPU, RAM, ổ cứng), ảnh ngoại hình và nói rõ lỗi nếu có, gửi qua Telegram. Mình báo giá dựa trên tình trạng thật; muốn lên đời thì bù chênh lệch lấy máy khác, hẹn gặp để xem máy, máy cũ mình xử lý luôn cho gọn.",
+      warn: "Trước khi bán nhớ sao lưu rồi xóa dữ liệu cá nhân, đăng xuất các tài khoản. Cần mình hướng dẫn bước này cũng cứ nhắn."
+    }
+  ];
+
+  var list = document.getElementById("symList");
+  var els = {
+    tag: document.getElementById("ansTag"),
+    title: document.getElementById("ansTitle"),
+    body: document.getElementById("ansBody"),
+    warn: document.getElementById("ansWarnText")
+  };
+  var buttons = [];
+
+  function show(i) {
+    var s = SYMPTOMS[i];
+    els.tag.textContent = s.tag;
+    els.title.textContent = s.title;
+    els.body.textContent = s.body;
+    els.warn.textContent = s.warn;
+    buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+  }
+
+  SYMPTOMS.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "sym";
+    b.setAttribute("aria-pressed", "false");
+    var n = document.createElement("span");
+    n.className = "n";
+    n.textContent = "0" + (i + 1);
+    var t = document.createElement("span");
+    t.textContent = s.label;
+    var a = document.createElement("span");
+    a.className = "arrow";
+    a.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
+    b.appendChild(n); b.appendChild(t); b.appendChild(a);
+    b.addEventListener("click", function () { show(i); });
+    list.appendChild(b);
+    buttons.push(b);
+  });
+  show(0);
+</script>
+</body>
+</html>
