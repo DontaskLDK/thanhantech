@@ -877,6 +877,21 @@
     .music-note{width:25px;height:25px}
   }
 </style>
+<style>
+  /* ===== đếm lượt truy cập ở footer: pill kính sáng, chữ navy nhỏ gọn ===== */
+  .foot-visit{display:flex;justify-content:center;margin-top:26px}
+  .visit-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;
+    background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(219,238,255,.88));
+    border:1px solid rgba(255,255,255,.75);color:var(--ink);
+    font-size:13.5px;font-weight:600;line-height:1.4;
+    box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(2,12,32,.28);
+    animation:visitIn .5s ease both}
+  .visit-pill[hidden]{display:none}
+  .visit-pill svg{flex:none;color:var(--cyan)}
+  .visit-pill b{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--red-deep);
+    font-variant-numeric:tabular-nums}
+  @keyframes visitIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
 <noscript><style>.fold-body{grid-template-rows:1fr!important;opacity:1!important}.fold-inner{padding-top:18px!important}.fold-chev{display:none}</style></noscript>
 </head>
 <body>
@@ -1274,6 +1289,13 @@
       Giúp đỡ trước, khách hàng sau.
     </span>
   </div>
+  <div class="wrap foot-visit">
+    <span class="visit-pill" id="visitPill" hidden>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+      <span>Lượt truy cập:</span>
+      <b id="visitCount">0</b>
+    </span>
+  </div>
 </footer>
 
 <!-- nhạc nền Happy Times (track đầu tiên hay dùng làm video): preload none, bấm nút mới tải -->
@@ -1448,6 +1470,48 @@
       };
       document.addEventListener("pointerdown", resume);
       document.addEventListener("keydown", resume);
+    }
+  })();
+
+  /* đếm lượt truy cập: bộ đếm miễn phí Abacus (không tài khoản, không cookie,
+     không gửi thông tin cá nhân), tải sau khi trang xong nên không làm chậm trang.
+     Chỉ cộng lượt khi mở trang chính thức; bản xem trước chỉ đọc số hiện tại.
+     Lỗi mạng thì ẩn êm, trang không vỡ. */
+  (function () {
+    var pill = document.getElementById("visitPill");
+    var num = document.getElementById("visitCount");
+    if (!pill || !num || !window.fetch) return;
+    var official = window.location.hostname === "dontaskldk.github.io";
+    var url = "https://abacus.jasoncameron.dev/" + (official ? "hit" : "get") +
+      "/thanhantech-dontaskldk/luot-truy-cap-website";
+    function load() {
+      if (document.prerendering) return;
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+      fetch(url, {
+        method: "GET",
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        if (!res.ok) throw new Error("counter " + res.status);
+        return res.json();
+      }).then(function (data) {
+        var value = data && typeof data.value === "number" ? data.value : NaN;
+        if (!isFinite(value) || value < 0) return;
+        num.textContent = value.toLocaleString("vi-VN");
+        pill.hidden = false;
+      }).catch(function () {
+        /* ẩn êm khi lỗi mạng/dịch vụ */
+      }).then(function () {
+        if (timer) clearTimeout(timer);
+      });
+    }
+    if (document.readyState === "complete") {
+      setTimeout(load, 0);
+    } else {
+      window.addEventListener("load", function () { setTimeout(load, 0); });
     }
   })();
 </script>
