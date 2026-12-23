@@ -878,7 +878,7 @@
 </style>
 <style>
   /* ===== Giáng sinh nhẹ: tuyết rơi, đèn header, mũ Santa mèo hero ===== */
-  #snow{position:fixed;inset:0;z-index:40;pointer-events:none}
+  #snow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
   .nav{position:relative}
   .xmas-lights{position:absolute;left:30px;right:30px;top:-6px;height:12px;
     display:flex;justify-content:space-between;pointer-events:none;z-index:2}
@@ -895,8 +895,10 @@
     font-size:13px;font-weight:700;color:#166534;padding:7px 13px;border-radius:999px;
     border:1px solid rgba(22,163,74,.4);background:rgba(240,253,244,.75)}
   .xmas-chip svg{flex:none}
-  .santa-hat{position:absolute;z-index:4;left:14%;top:-7%;width:47%;height:auto;
-    transform:rotate(-13deg);pointer-events:none;
+  /* mũ đội giữa hai tai mèo (đầu mèo lệch trái trong ảnh, tâm đầu ~36% bề ngang),
+     vành mũ nằm trên mắt, hai tai vẫn lộ ra hai bên, nghiêng nhẹ tự nhiên */
+  .santa-hat{position:absolute;z-index:4;left:15%;top:-10.5%;width:42%;height:auto;
+    transform:rotate(-6deg);transform-origin:50% 85%;pointer-events:none;
     filter:drop-shadow(0 5px 7px rgba(31,78,125,.25))}
   @media (max-width:600px){
     .xmas-lights{left:20px;right:20px}
@@ -1545,38 +1547,97 @@
   })();
 </script>
 <script>
-  /* tuyết rơi nhẹ dịp Giáng sinh: ít hạt, tắt khi giảm chuyển động, dừng khi ẩn tab */
+  /* tuyết Giáng sinh: bông tuyết 6 cánh rõ hình 12–22px (xen bông nhỏ tạo chiều sâu),
+     trắng viền băng nhẹ + bóng mềm nên thấy cả trên nền sáng lẫn nền tối,
+     rơi chậm, đung đưa và xoay nhẹ; tắt khi giảm chuyển động, dừng khi ẩn tab */
   (function () {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var cv = document.getElementById("snow");
     if (!cv || !cv.getContext) return;
     var ctx = cv.getContext("2d"), W = 0, H = 0, flakes = [], raf = 0, t = 0;
+
+    /* vẽ sẵn vài mẫu bông tuyết 6 cánh làm sprite, lúc rơi chỉ dán + xoay cho nhẹ máy */
+    function makeSprite(variant) {
+      var S = 72, c = document.createElement("canvas");
+      c.width = c.height = S;
+      var g = c.getContext("2d"), R = 27;
+      g.translate(S / 2, S / 2);
+      g.lineCap = "round";
+      g.shadowColor = "rgba(70,120,175,.55)";
+      g.shadowBlur = 5;
+      g.shadowOffsetY = 1.5;
+      function arms(width, style) {
+        g.strokeStyle = style;
+        g.lineWidth = width;
+        for (var k = 0; k < 6; k++) {
+          g.save();
+          g.rotate(k * Math.PI / 3);
+          g.beginPath();
+          g.moveTo(0, 0); g.lineTo(0, -R);
+          /* nhánh chữ V ở hai nấc dọc cánh, độ dài đổi theo mẫu cho tự nhiên */
+          var b1 = variant === 1 ? .30 : .36, b2 = variant === 2 ? .20 : .26;
+          g.moveTo(0, -R * .52); g.lineTo(R * b1, -R * (.52 + b1));
+          g.moveTo(0, -R * .52); g.lineTo(-R * b1, -R * (.52 + b1));
+          g.moveTo(0, -R * .24); g.lineTo(R * b2, -R * (.24 + b2));
+          g.moveTo(0, -R * .24); g.lineTo(-R * b2, -R * (.24 + b2));
+          if (variant === 2) { /* mẫu này thêm chóp nhọn cuối cánh */
+            g.moveTo(0, -R * .80); g.lineTo(R * .16, -R * .96);
+            g.moveTo(0, -R * .80); g.lineTo(-R * .16, -R * .96);
+          }
+          g.stroke();
+          g.restore();
+        }
+        g.beginPath();
+        g.arc(0, 0, width * .95, 0, 6.283);
+        g.fillStyle = style;
+        g.fill();
+      }
+      arms(5.4, "rgba(148,196,235,.95)"); /* viền băng xanh nhạt để nổi trên nền sáng */
+      arms(3.1, "#ffffff");
+      return c;
+    }
+    var sprites = [makeSprite(0), makeSprite(1), makeSprite(2)];
+
     function resize() {
-      W = cv.width = window.innerWidth;
-      H = cv.height = window.innerHeight;
-      var n = Math.min(70, Math.max(28, Math.round(W / 18)));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(44, Math.max(22, Math.round(W / 34)));
       flakes = [];
-      for (var i = 0; i < n; i++) flakes.push({
-        x: Math.random() * W, y: Math.random() * H,
-        r: 1.1 + Math.random() * 1.9, s: .35 + Math.random() * .75,
-        p: Math.random() * 6.28, o: .45 + Math.random() * .45
-      });
+      for (var i = 0; i < n; i++) {
+        var roll = Math.random(), r;
+        if (roll < .32) r = 8 + Math.random() * 3;        /* bông lớn 16–22px */
+        else if (roll < .78) r = 6 + Math.random() * 2;   /* bông vừa 12–16px */
+        else r = 4 + Math.random() * 1.8;                 /* bông nhỏ 8–12px xen kẽ */
+        flakes.push({
+          x: Math.random() * W, y: Math.random() * H, r: r,
+          s: .22 + (11 - r) * .035 + Math.random() * .22, /* bông to rơi chậm hơn */
+          p: Math.random() * 6.28, o: .6 + Math.random() * .38,
+          a: Math.random() * 6.28, va: (Math.random() - .5) * .005,
+          img: sprites[i % sprites.length]
+        });
+      }
     }
     function tick() {
       t += .008;
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
-        f.y += f.s; f.x += Math.sin(t * 2 + f.p) * .35;
-        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
-        if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, 6.283);
-        ctx.fillStyle = "rgba(255,255,255," + f.o + ")";
-        ctx.fill();
-        ctx.strokeStyle = "rgba(125,175,220,.4)";
-        ctx.lineWidth = .7;
-        ctx.stroke();
+        f.y += f.s;
+        f.x += Math.sin(t * 1.6 + f.p) * .32;
+        f.a += f.va;
+        if (f.y > H + 16) { f.y = -16; f.x = Math.random() * W; }
+        if (f.x > W + 16) f.x = -16; else if (f.x < -16) f.x = W + 16;
+        ctx.save();
+        ctx.translate(f.x, f.y);
+        ctx.rotate(f.a);
+        ctx.globalAlpha = f.o;
+        var d = f.r * 2 * (72 / 54); /* sprite có đệm bóng quanh bông */
+        ctx.drawImage(f.img, -d / 2, -d / 2, d, d);
+        ctx.restore();
       }
       raf = requestAnimationFrame(tick);
     }
