@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dontaskldk.github.io/thanhantech/sitemap.xml
+Sitemap: https://thanhantechdn.github.io/thanhantech/sitemap.xml
