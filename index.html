@@ -1234,25 +1234,50 @@
   .long-phung + h1{margin-top:6px}
 
   /* dê vàng 2027: đứng oai ở vùng trống trên khung máy hero, nền trong suốt,
-     số 2027 vàng ngay dưới chân; kéo lên vùng trống, không che chip/câu đối */
-  .de-vang{position:relative;z-index:3;width:216px;margin:-224px auto -30px;
+     số 2027 vàng ngay dưới chân, nằm trọn trên khung máy, không đè khung;
+     không che chip/câu đối */
+  .de-vang{position:relative;z-index:3;width:216px;margin:-248px auto 14px;
     transform:translateX(14px);text-align:center;pointer-events:none}
   .de-vang img{display:block;width:100%;height:auto;
     filter:drop-shadow(0 16px 22px rgba(154,52,18,.30));
     animation:bob 5.5s ease-in-out infinite}
+  /* số 2027 nổi: gradient vàng bóng quét sáng, viền sáng, bóng 3D xếp lớp,
+     nhấp nháy nhẹ; tắt hẳn khi người dùng giảm chuyển động */
   .de-vang .nam{display:block;margin-top:-16px;font-size:31px;font-weight:900;
     letter-spacing:.22em;text-indent:.22em;line-height:1.15;
-    background:linear-gradient(92deg,#92400e,#d97706 35%,#fbbf24 62%,#b45309);
+    background:linear-gradient(100deg,#92400e 0%,#d97706 26%,#fde68a 47%,#f59e0b 60%,#b45309 82%,#fbbf24 100%);
+    background-size:220% 100%;background-position:0% 0;
     -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 2px 3px rgba(146,64,14,.35))}
+    filter:drop-shadow(0 0 1px rgba(255,247,214,.95))
+      drop-shadow(0 1px 0 rgba(255,240,200,.9))
+      drop-shadow(0 2px 0 rgba(146,64,14,.55))
+      drop-shadow(0 4px 5px rgba(146,64,14,.45))
+      drop-shadow(0 0 9px rgba(251,191,36,.45));
+    animation:nam2027 3.4s ease-in-out infinite}
+  @keyframes nam2027{
+    0%,100%{background-position:0% 0;
+      filter:drop-shadow(0 0 1px rgba(255,247,214,.95))
+        drop-shadow(0 1px 0 rgba(255,240,200,.9))
+        drop-shadow(0 2px 0 rgba(146,64,14,.55))
+        drop-shadow(0 4px 5px rgba(146,64,14,.45))
+        drop-shadow(0 0 9px rgba(251,191,36,.45))}
+    50%{background-position:100% 0;
+      filter:drop-shadow(0 0 1px rgba(255,251,230,1))
+        drop-shadow(0 1px 0 rgba(255,244,214,.95))
+        drop-shadow(0 2px 0 rgba(146,64,14,.55))
+        drop-shadow(0 4px 5px rgba(146,64,14,.45))
+        drop-shadow(0 0 16px rgba(251,191,36,.85))}}
+  @media (prefers-reduced-motion:reduce){
+    .de-vang img,.de-vang .nam{animation:none}
+  }
   /* mèo + Phúc Lộc Thọ dời xuống một chút, Phúc không che chip CPU nữa */
   .cat-wrap{bottom:-32px}
   @media (max-width:1100px){
-    .de-vang{width:182px;margin-top:-196px;transform:translateX(10px)}
+    .de-vang{width:182px;margin-top:-220px;transform:translateX(10px)}
     .de-vang .nam{font-size:27px}
   }
   @media (max-width:920px){
-    .de-vang{width:188px;margin:-8px auto -14px;transform:translateX(-16px)}
+    .de-vang{width:188px;margin:-20px auto 14px;transform:translateX(-16px)}
     .de-vang .nam{font-size:27px;margin-top:-14px}
   }
 
